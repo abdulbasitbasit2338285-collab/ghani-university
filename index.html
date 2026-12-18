@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ghani University — Islamic &amp; Modern Sciences | Abdul Basit</title>
+  <meta name="description" content="Ghani University integrates traditional Islamic education (Dars-e-Nizami, Hifz-ul-Quran) with modern university BS degree programs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Top Notice Ticker -->
+  <div class="ticker-bar" role="region" aria-label="University Announcements">
+    <span class="ticker-badge" data-i18n="noticeBadge">NOTICE</span>
+    <div class="ticker-track">
+      <div class="ticker-text" id="tickerText">
+        Fall 2026 Admissions Open for Dars-e-Nizami, Hifz-ul-Quran &amp; BS Programs &nbsp;•&nbsp; Hifz Entrance Assessments scheduled every Saturday &nbsp;•&nbsp; Annual Islamic &amp; AI Research Symposium — Submit abstracts via Student Portal
+      </div>
+    </div>
+    <button type="button" class="ticker-btn" id="tickerToggle">Pause</button>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-mark">G</span>
+        <span>Ghani University<small data-i18n="brandSub">Islamic &amp; Modern Sciences</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#pathways" data-i18n="navPathways">Academics</a>
+        <a href="#departments" data-i18n="navDepts">Departments</a>
+        <a href="#hifz" data-i18n="navHifz">Hifz &amp; Tarbiyah</a>
+        <a href="#admissions" data-i18n="navAdmissions">Admissions</a>
+        <a href="#library" data-i18n="navLibrary">Library</a>
+        <a href="#faq" data-i18n="navFaq">FAQs</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost" id="langBtn" title="Switch language">EN / اردو / عربي</button>
+        <button type="button" class="btn btn-ghost" id="themeBtn" aria-label="Toggle dark mode">Dark</button>
+        <button type="button" class="btn btn-outline" id="openPortalBtn" data-i18n="btnPortals">Portals</button>
+        <button type="button" class="btn btn-primary" id="openAuthBtn" data-i18n="btnSignIn">Sign In</button>
+        <button type="button" class="btn btn-ghost menu-toggle" id="menuToggle" aria-label="Toggle menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="home">
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="arabic-verse" dir="rtl" lang="ar">وَقُل رَّبِّ زِدْنِي عِلْمًا</span>
+          <h1 data-i18n="heroTitle">Where Islamic Wisdom Meets Modern Innovation</h1>
+          <p data-i18n="heroDesc">
+            Empowering the next generation through Dars-e-Nizami, Hifz-ul-Quran, computer science, artificial intelligence, embedded systems, and moral excellence.
+          </p>
+          <div class="hero-buttons">
+            <a href="#islamic-card" class="btn btn-gold" data-i18n="heroBtnIslamic">Explore Islamic Education</a>
+            <a href="#modern-card" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.45);" data-i18n="heroBtnModern">Explore BS Programs</a>
+            <a href="#admissions" class="btn btn-primary" style="border:1px solid var(--gold);" data-i18n="heroBtnApply">Apply for Admission</a>
+            <a href="#departments" class="btn btn-ghost" style="background:rgba(255,255,255,0.14);color:#fff;" data-i18n="heroBtnCampus">Discover Campus</a>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <h3 data-i18n="heroCardTitle">Dual-Heritage Academic Model</h3>
+          <div class="hero-stats">
+            <div class="stat-box"><strong>2</strong><span data-i18n="statPathways">Integrated Pathways</span></div>
+            <div class="stat-box"><strong>8 Years</strong><span data-i18n="statAlim">Alimiyyah / Dars-e-Nizami</span></div>
+            <div class="stat-box"><strong>130–136</strong><span data-i18n="statCredits">BS Credit Hours</span></div>
+            <div class="stat-box"><strong>3 Lang</strong><span data-i18n="statLangs">English, Urdu &amp; Arabic</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Dual Educational Pathways -->
+    <section class="section" id="pathways">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="eyePathways">Academic Structure</span>
+          <h2 data-i18n="headPathways">Two Primary Educational Pathways</h2>
+          <p data-i18n="subPathways">Combining classical Islamic scholarship with contemporary university-level engineering and computing programs.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card pathway-card islamic" id="islamic-card">
+            <span class="eyebrow">Pathway A</span>
+            <h3 data-i18n="islamicTitle">Islamic Education System</h3>
+            <p data-i18n="islamicDesc">Structured religious scholarship focused on Quran, Hadith, Fiqh, Arabic language, and spiritual character building.</p>
+            <div class="pill-list">
+              <span class="pill">Dars-e-Nizami (8-Year)</span>
+              <span class="pill">Hifz-ul-Quran</span>
+              <span class="pill">Tajweed &amp; Qira'at</span>
+              <span class="pill">Quranic &amp; Hadith Studies</span>
+              <span class="pill">Islamic Jurisprudence (Fiqh)</span>
+              <span class="pill">Arabic &amp; Islamic Research</span>
+              <span class="pill">Tablighi &amp; Character Dev</span>
+            </div>
+            <a href="#admissions" class="btn btn-primary" data-i18n="btnApplyIslamic">Apply for Islamic Pathway</a>
+          </article>
+          <article class="card pathway-card modern" id="modern-card">
+            <span class="eyebrow">Pathway B</span>
+            <h3 data-i18n="modernTitle">Modern University Education</h3>
+            <p data-i18n="modernDesc">Semester-based BS degree programs (130–136 credit hours) built around computing labs, research, and entrepreneurship.</p>
+            <div class="pill-list">
+              <span class="pill">BS Computer Science</span>
+              <span class="pill">BS Software Engineering</span>
+              <span class="pill">BS Artificial Intelligence</span>
+              <span class="pill">Embedded Systems</span>
+              <span class="pill">Information Technology</span>
+              <span class="pill">Scientific Research</span>
+              <span class="pill">Entrepreneurship &amp; Skills</span>
+            </div>
+            <a href="#admissions" class="btn btn-gold" data-i18n="btnApplyModern">Apply for BS Pathway</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Departments + Global Search -->
+    <section class="section alt" id="departments">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Directory</span>
+          <h2 data-i18n="headDepts">Departments &amp; Campus Facilities</h2>
+          <p data-i18n="subDepts">Search programs, departments, and campus learning spaces in real time.</p>
+        </div>
+        <div class="search-row">
+          <input type="search" id="globalSearch" class="input" placeholder="Search department, program, or facility (e.g., AI, Hifz, Library)..." />
+          <select id="pathwayFilter" style="max-width:170px;">
+            <option value="all">All Pathways</option>
+            <option value="islamic">Islamic</option>
+            <option value="modern">Modern BS</option>
+            <option value="facility">Facilities</option>
+          </select>
+        </div>
+        <div class="grid-3" id="deptGrid"></div>
+      </div>
+    </section>
+
+    <!-- Hifz & Character Development -->
+    <section class="section" id="hifz">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Quran &amp; Tarbiyah</span>
+          <h2 data-i18n="headHifz">Hifz-ul-Quran &amp; Character Formation</h2>
+          <p data-i18n="subHifz">Daily Sabaq, Sabqi, and Manzil tracking paired with weekly Tarbiyah and community welfare activities.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Sabaq / Sabqi / Manzil</h3>
+            <p style="color:var(--muted);font-size:0.92rem;">Structured daily memorization logs with Tajweed assessment ratings and monthly parent progress reports.</p>
+          </div>
+          <div class="card">
+            <h3>Tablighi &amp; Welfare</h3>
+            <p style="color:var(--muted);font-size:0.92rem;">Character development sessions, educational lectures, student participation logs, and volunteer outreach.</p>
+          </div>
+          <div class="card">
+            <h3>Dars-e-Nizami Tiers</h3>
+            <p style="color:var(--muted);font-size:0.92rem;">Organized progression from Darja Ula through Darja Samina with class-wise subjects, attendance, and annual results.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Digital Library -->
+    <section class="section alt" id="library">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Knowledge Hub</span>
+          <h2 data-i18n="headLibrary">Digital Islamic &amp; Academic Library</h2>
+          <p data-i18n="subLibrary">Browse curated collections across Quranic studies, Hadith, Dars-e-Nizami texts, computing, and engineering.</p>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr><th>Resource</th><th>Category</th><th>Pathway</th><th>Access</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Tafsir &amp; Quranic Sciences Collection</td><td>Quranic Studies</td><td>Islamic</td><td>Portal Login</td></tr>
+              <tr><td>Dars-e-Nizami Classical Syllabus (Ula–Samina)</td><td>Textbooks</td><td>Islamic</td><td>Public Preview</td></tr>
+              <tr><td>Hadith Compilations &amp; Research Index</td><td>Hadith Studies</td><td>Islamic</td><td>Portal Login</td></tr>
+              <tr><td>Data Structures, Algorithms &amp; AI Lab Manuals</td><td>Computing</td><td>Modern BS</td><td>Portal Login</td></tr>
+              <tr><td>Embedded Systems &amp; Digital Logic Notes</td><td>Engineering</td><td>Modern BS</td><td>Public Preview</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Online Admission Portal -->
+    <section class="section" id="admissions">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Fall 2026</span>
+          <h2 data-i18n="headAdm">Online Admission Application</h2>
+          <p data-i18n="subAdm">Submit your admission inquiry below to generate a unique tracking number saved in your browser session.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <form id="admissionForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="admName">Full Name</label>
+                  <input id="admName" class="input" required placeholder="Enter full name" />
+                </div>
+                <div class="form-group">
+                  <label for="admEmail">Email Address</label>
+                  <input id="admEmail" type="email" class="input" required placeholder="student@example.com" />
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="admPathway">Educational Pathway</label>
+                  <select id="admPathway" required>
+                    <option value="Islamic Education">Islamic Education (Dars-e-Nizami / Hifz)</option>
+                    <option value="Modern University">Modern University (BS Programs)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="admProgram">Program</label>
+                  <select id="admProgram" required>
+                    <option>Dars-e-Nizami (8-Year Alimiyyah)</option>
+                    <option>Hifz-ul-Quran</option>
+                    <option>Tajweed &amp; Qira'at</option>
+                    <option>BS Computer Science</option>
+                    <option>BS Software Engineering</option>
+                    <option>BS Artificial Intelligence</option>
+                    <option>BS Embedded Systems</option>
+                    <option>BS Information Technology</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="admQual">Previous Qualification</label>
+                <input id="admQual" class="input" required placeholder="e.g., Matric / FSc / Hifz Certificate" />
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Submit Application &amp; Generate Tracking ID</button>
+              <div id="admResult"></div>
+            </form>
+          </div>
+          <div class="card">
+            <h3>How to Apply (3 Steps)</h3>
+            <ol style="padding-inline-start:20px;margin:12px 0 18px;color:var(--muted);font-size:0.94rem;">
+              <li style="margin-bottom:8px;">Sign in via Email or configured Google Sign-In.</li>
+              <li style="margin-bottom:8px;">Select your educational pathway, program, and submit your qualification details.</li>
+              <li>Save your generated Tracking Number (e.g., <strong>GU-2026-XXXX</strong>) for interview and merit status checks.</li>
+            </ol>
+            <div class="alert alert-info">
+              <strong>Demo Note:</strong> Applications submitted here are stored locally for evaluation. Connect the PostgreSQL schema in <code>database/schema.sql</code> to a live backend API for institutional deployment.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="section alt" id="faq">
+      <div class="container" style="max-width:860px;">
+        <div class="section-head">
+          <span class="eyebrow">Help</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q"><span>Can students combine Islamic and Modern Education?</span><span>+</span></button>
+          <div class="faq-a">Yes, Ghani University is structured around dual pathways so students can pursue either pathway independently or take complementary courses in Quranic studies, Arabic, and computing.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q"><span>Why do I configure Firebase for Google Sign-In?</span><span>+</span></button>
+          <div class="faq-a">Firebase blocks Google Sign-In popups on any domain not listed under Authorized domains. Open <code>js/firebase-config.js</code>, paste your own Firebase web app config, and authorize your GitHub Pages domain in Firebase Console.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q"><span>Does the site support Urdu and Arabic RTL layouts?</span><span>+</span></button>
+          <div class="faq-a">Yes, click the <strong>EN / اردو / عربي</strong> button in the navigation bar to switch headings, navigation labels, and page direction (LTR / RTL) dynamically.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Get in Touch</span>
+          <h2>Contact &amp; Admission Counseling</h2>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Campus Information</h3>
+            <p style="color:var(--muted);margin:10px 0;"><strong>Address:</strong> Main Campus Road, Academic Block A</p>
+            <p style="color:var(--muted);margin:10px 0;"><strong>Email:</strong> admissions@ghaniuniversity.edu</p>
+            <p style="color:var(--muted);margin:10px 0;"><strong>Hours:</strong> Monday – Saturday · 08:00 AM – 04:00 PM</p>
+            <p style="color:var(--muted);margin:10px 0;"><strong>Project Maintainer:</strong> Abdul Basit</p>
+          </div>
+          <div class="card">
+            <form id="contactForm">
+              <div class="form-group">
+                <label for="cName">Your Name</label>
+                <input id="cName" class="input" required />
+              </div>
+              <div class="form-group">
+                <label for="cEmail">Email</label>
+                <input id="cEmail" type="email" class="input" required />
+              </div>
+              <div class="form-group">
+                <label for="cMsg">Message / Question</label>
+                <textarea id="cMsg" rows="3" class="input" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Send Inquiry</button>
+              <div id="contactResult"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Ghani University</h4>
+        <p style="font-size:0.88rem;color:rgba(255,255,255,0.72);max-width:360px;">
+          Integrating traditional Islamic wisdom with modern university computing, AI, and engineering education.
+        </p>
+      </div>
+      <div>
+        <h4>Pathways</h4>
+        <a href="#islamic-card">Dars-e-Nizami &amp; Hifz</a>
+        <a href="#modern-card">BS Computer Science &amp; AI</a>
+        <a href="#library">Digital Library</a>
+      </div>
+      <div>
+        <h4>Portals</h4>
+        <a href="#admissions">Online Admissions</a>
+        <a href="#faq">FAQs</a>
+        <a href="#contact">Contact Office</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Ghani University. All institutional rights reserved.</span>
+      <span>Developed &amp; Submitted by <strong>Abdul Basit</strong></span>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authHeading">
+    <div class="modal">
+      <button type="button" class="modal-close" data-close="authModal">&times;</button>
+      <h2 id="authHeading" style="margin-bottom:6px;color:var(--emerald);">Ghani University Portal</h2>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:16px;">Sign in to access Student, Faculty, or Admin views.</p>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabSignIn">Sign In</button>
+        <button type="button" class="tab-btn" id="tabRegister">Create Account</button>
+      </div>
+      <form id="authForm">
+        <div class="form-group" id="nameField" style="display:none;">
+          <label for="authName">Full Name</label>
+          <input id="authName" class="input" placeholder="e.g., Abdul Basit" />
+        </div>
+        <div class="form-group">
+          <label for="authEmail">Email</label>
+          <input id="authEmail" type="email" class="input" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="authPass">Password</label>
+          <input id="authPass" type="password" class="input" required minlength="4" placeholder="Enter password" />
+        </div>
+        <div class="form-group">
+          <label for="authRole">Role</label>
+          <select id="authRole">
+            <option value="Student">Student</option>
+            <option value="Faculty">Faculty / Teacher</option>
+            <option value="Admin">Administrator</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="authSubmitBtn">Sign In</button>
+      </form>
+      <div style="text-align:center;margin:14px 0;color:var(--muted);font-size:0.8rem;">— OR —</div>
+      <button type="button" class="btn btn-outline" style="width:100%;" id="googleSignInBtn">Continue with Google</button>
+      <div id="authNotice"></div>
+    </div>
+  </div>
+
+  <!-- Portals Modal -->
+  <div class="modal-backdrop" id="portalModal" role="dialog" aria-modal="true" aria-labelledby="portalHeading">
+    <div class="modal wide">
+      <button type="button" class="modal-close" data-close="portalModal">&times;</button>
+      <h2 id="portalHeading" style="margin-bottom:4px;color:var(--emerald);">University Management Portals</h2>
+      <p id="portalUserInfo" style="color:var(--muted);font-size:0.86rem;margin-bottom:14px;"></p>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-portal="student">Student Portal</button>
+        <button type="button" class="tab-btn" data-portal="faculty">Faculty Portal</button>
+        <button type="button" class="tab-btn" data-portal="admin">Admin Portal</button>
+      </div>
+      <div id="portalBody"></div>
+    </div>
+  </div>
+
+  <!-- Floating AI Assistant -->
+  <button type="button" class="ai-fab" id="aiFab">Ask Ghani AI</button>
+  <div class="ai-box" id="aiBox">
+    <div class="ai-head">
+      <span>Ghani AI Assistant</span>
+      <button type="button" id="aiClose" style="background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer;">&times;</button>
+    </div>
+    <div class="ai-msgs" id="aiMsgs">
+      <div class="msg bot">Assalam-o-Alaikum! Main Ghani University assistant hoon. Admissions, Dars-e-Nizami, Hifz, BS programs, ya Google Sign-In setup ke bare mein poochein.</div>
+    </div>
+    <form class="ai-form" id="aiForm">
+      <input type="text" id="aiInput" class="input" placeholder="Type your question..." style="padding:7px 10px;" />
+      <button type="submit" class="btn btn-primary" style="padding:7px 12px;">Send</button>
+    </form>
+  </div>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
