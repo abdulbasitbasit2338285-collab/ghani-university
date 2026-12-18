@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ghani University — Islamic &amp; Modern Sciences</title>
+  <meta name="description" content="Where Islamic Wisdom Meets Modern Innovation. Ghani University integrates Dars-e-Nizami and Hifz-ul-Quran with BS Computer Science, AI, Software Engineering & Embedded Systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald: #064E3B;
+      --emerald-deep: #032B21;
+      --emerald-mid: #0A6850;
+      --emerald-glow: #10B981;
+      --gold: #C9A227;
+      --gold-light: #E8C95E;
+      --gold-dim: rgba(201, 162, 39, 0.16);
+      --ivory: #FAF9F6;
+      --navy: #0F172A;
+      --navy-soft: #1E293B;
+      --gray: #F1F5F9;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #526071;
+      --border: #E2E8F0;
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 18px 46px rgba(6, 78, 59, 0.12);
+      --radius: 18px;
+    }
+
+    [data-theme="dark"] {
+      --ivory: #07111F;
+      --gray: #0D192C;
+      --card: #122138;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --border: #22334D;
+      --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--ivory);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    html[dir="rtl"] body {
+      font-family: 'Noto Nastaliq Urdu', 'Amiri', system-ui, sans-serif;
+      line-height: 2;
+    }
+    h1, h2, h3, .serif { font-family: 'Cinzel', 'Amiri', Georgia, serif; }
+    html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 {
+      font-family: 'Noto Nastaliq Urdu', 'Amiri', serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+
+    /* Top Notice Bar */
+    .notice-bar {
+      background: linear-gradient(90deg, #032B21, #064E3B, #032B21);
+      color: #fff;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 18px;
+      border-bottom: 1px solid rgba(201,162,39,0.35);
+    }
+    .notice-pill {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .ticker-wrap { flex: 1; overflow: hidden; white-space: nowrap; }
+    .ticker-inner {
+      display: inline-block;
+      padding-inline-start: 100%;
+      animation: tickerMove 32s linear infinite;
+    }
+    .ticker-inner.paused { animation-play-state: paused; }
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+    html[dir="rtl"] .ticker-inner { animation-direction: reverse; }
+    .notice-toggle {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+      border-radius: 6px;
+      padding: 2px 10px;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    /* Sub Header Utilities */
+    .utility-bar {
+      background: var(--navy);
+      color: rgba(255,255,255,0.85);
+      font-size: 0.78rem;
+      padding: 6px 20px;
+    }
+    .utility-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .utility-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .utility-links button, .utility-links a {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.88);
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+    }
+    .utility-links button:hover, .utility-links a:hover {
+      color: var(--gold-light);
+      background: rgba(255,255,255,0.08);
+    }
+
+    /* Main Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 16px rgba(15, 23, 42, 0.05);
+    }
+    [data-theme="dark"] .navbar { background: rgba(18, 33, 56, 0.92); }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .brand-crest {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-mid));
+      border: 2px solid var(--gold);
+      display: grid; place-items: center;
+      color: var(--gold-light);
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      box-shadow: 0 6px 16px rgba(6,78,59,0.28);
+    }
+    .brand-text strong {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 1.08rem;
+      color: var(--emerald);
+      line-height: 1.1;
+    }
+    [data-theme="dark"] .brand-text strong { color: var(--gold-light); }
+    .brand-text span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.87rem;
+      font-weight: 600;
+    }
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { display: flex; align-items: center; gap: 8px; }
+    .menu-toggle { display: none; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-mid));
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(6,78,59,0.24);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy);
+      box-shadow: 0 8px 22px rgba(201,162,39,0.32);
+    }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-glass {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.35);
+      color: #fff;
+      backdrop-filter: blur(8px);
+    }
+    .btn-sm { padding: 7px 12px; font-size: 0.78rem; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(201,162,39,0.24), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(16,185,129,0.22), transparent 46%),
+        linear-gradient(135deg, #031F18 0%, #064E3B 54%, #0F172A 100%);
+      color: #fff;
+      padding: 96px 20px 88px;
+      overflow: hidden;
+    }
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.085;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(201,162,39,0.7) 0, rgba(201,162,39,0.7) 1px, transparent 1px, transparent 38px),
+        repeating-linear-gradient(-45deg, rgba(201,162,39,0.7) 0, rgba(201,162,39,0.7) 1px, transparent 1px, transparent 38px);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.32fr 0.88fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(201,162,39,0.16);
+      border: 1px solid rgba(201,162,39,0.45);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+    .arabic-ayah {
+      display: block;
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      text-shadow: 0 2px 16px rgba(201,162,39,0.3);
+    }
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.3vw, 3.55rem);
+      line-height: 1.14;
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+    .hero h1 span { color: var(--gold-light); }
+    .hero-lead {
+      font-size: 1.04rem;
+      color: rgba(255,255,255,0.86);
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-panel {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(201,162,39,0.42);
+      border-radius: 22px;
+      padding: 28px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 24px 54px rgba(0,0,0,0.35);
+    }
+    .hero-panel h3 {
+      color: var(--gold-light);
+      font-size: 1.12rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .kpi {
+      background: rgba(15, 23, 42, 0.52);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 15px;
+    }
+    .kpi strong {
+      display: block;
+      font-size: 1.4rem;
+      color: var(--gold-light);
+      font-family: 'Cinzel', serif;
+    }
+    .kpi small { color: rgba(255,255,255,0.8); font-size: 0.77rem; }
+
+    /* Sections */
+    .section { padding: 78px 20px; }
+    .section.alt { background: var(--gray); }
+    .container { max-width: 1240px; margin: 0 auto; }
+    .section-header {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 44px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.65rem, 3vw, 2.4rem);
+      color: var(--emerald);
+      margin-bottom: 10px;
+    }
+    [data-theme="dark"] .section-header h2 { color: var(--gold-light); }
+    .section-header p { color: var(--muted); }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+    /* Dual Pathways */
+    .pathway {
+      position: relative;
+      overflow: hidden;
+      border-top: 5px solid var(--emerald);
+    }
+    .pathway.modern { border-top-color: var(--gold); }
+    .pathway h3 { font-size: 1.45rem; color: var(--emerald); margin-bottom: 8px; }
+    [data-theme="dark"] .pathway h3 { color: var(--gold-light); }
+    .pathway-meta {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      color: var(--emerald);
+      margin-bottom: 14px;
+    }
+    [data-theme="dark"] .pathway-meta { color: var(--gold-light); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 22px; }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--gray);
+      border: 1px solid var(--border);
+    }
+
+    /* Leadership / Patron Message */
+    .leadership-card {
+      background: linear-gradient(135deg, #064E3B 0%, #0F172A 100%);
+      color: #fff;
+      border: 1px solid rgba(201,162,39,0.4);
+      border-radius: 24px;
+      padding: 42px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 34px;
+      align-items: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .patron-avatar {
+      width: 210px;
+      height: 210px;
+      margin: 0 auto;
+      border-radius: 22px;
+      border: 3px solid var(--gold);
+      background: radial-gradient(circle at 30% 25%, #0A6850, #032B21);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 18px;
+    }
+    .patron-avatar .crest {
+      font-family: 'Cinzel', serif;
+      font-size: 3.1rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+    .patron-avatar small { display: block; color: rgba(255,255,255,0.78); font-size: 0.74rem; }
+    .leadership-card blockquote {
+      font-size: 1.06rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.92);
+      border-inline-start: 3px solid var(--gold);
+      padding-inline-start: 18px;
+      margin: 14px 0 18px;
+    }
+
+    /* Step Cards */
+    .step-num {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-mid));
+      color: var(--gold-light);
+      font-weight: 800;
+      display: grid; place-items: center;
+      margin-bottom: 12px;
+    }
+
+    /* Forms & Inputs */
+    .input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+    }
+    .input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--gold);
+      border-color: var(--gold);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.83rem; font-weight: 700; margin-bottom: 5px; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: start; }
+    th { background: var(--gray); font-weight: 700; }
+
+    /* FAQ */
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      text-align: start;
+      background: none;
+      border: none;
+      padding: 17px 20px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .faq-a { padding: 0 20px 16px; color: var(--muted); display: none; font-size: 0.92rem; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Alerts */
+    .alert { padding: 12px 14px; border-radius: 10px; font-size: 0.85rem; margin-top: 12px; }
+    .alert-success { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    .alert-warn { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
+    .alert-info { background: #EFF6FF; color: #1E3A8A; border: 1px solid #BFDBFE; }
+    [data-theme="dark"] .alert-warn { background: #451A03; color: #FDE68A; border-color: #B45309; }
+    [data-theme="dark"] .alert-success { background: #064E3B; color: #A7F3D0; border-color: #059669; }
+
+    /* Footer */
+    footer {
+      background: #070E1A;
+      color: rgba(255,255,255,0.82);
+      padding: 54px 20px 26px;
+      border-top: 3px solid var(--gold);
+    }
+    .footer-grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 30px;
+    }
+    footer h4 { color: var(--gold-light); margin-bottom: 12px; font-family: 'Cinzel', serif; }
+    footer a { display: block; color: rgba(255,255,255,0.72); font-size: 0.86rem; margin-bottom: 7px; }
+    footer a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      max-width: 1240px;
+      margin: 32px auto 0;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.65);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 17, 31, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      color: var(--text);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.45);
+      border-top: 4px solid var(--gold);
+    }
+    .modal.wide { max-width: 860px; }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      inset-inline-end: 14px;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--gray);
+      border: none;
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 800;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--gray);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+
+    /* Floating Ask Ghani AI */
+    .ai-fab {
+      position: fixed;
+      bottom: 22px;
+      inset-inline-end: 22px;
+      z-index: 95;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-mid));
+      color: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(6,78,59,0.45);
+    }
+    .ai-box {
+      position: fixed;
+      bottom: 84px;
+      inset-inline-end: 22px;
+      width: min(360px, calc(100vw - 30px));
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 22px 54px rgba(0,0,0,0.35);
+      z-index: 96;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .ai-box.open { display: flex; }
+    .ai-head {
+      background: linear-gradient(135deg, var(--emerald-deep), var(--emerald));
+      color: #fff;
+      padding: 13px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+    .ai-msgs {
+      padding: 12px;
+      height: 250px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+    .msg { padding: 8px 12px; border-radius: 10px; max-width: 88%; }
+    .msg.bot { background: var(--gray); align-self: flex-start; }
+    .msg.user { background: var(--emerald); color: #fff; align-self: flex-end; }
+    .ai-form { display: flex; gap: 6px; padding: 10px; border-top: 1px solid var(--border); }
+
+    @media (max-width: 1024px) {
+      .hero-inner, .leadership-card, .grid-2, .grid-3, .grid-4, .footer-grid, .form-grid { grid-template-columns: 1fr; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--card);
+        flex-direction: column;
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: inline-flex; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Notice Ticker -->
+  <div class="notice-bar" role="region" aria-label="Announcements">
+    <span class="notice-pill">FALL 2026</span>
+    <div class="ticker-wrap">
+      <div class="ticker-inner" id="tickerText">
+        Admissions Open for Fall 2026 — Dars-e-Nizami, Hifz-ul-Quran &amp; BS Programs &nbsp;•&nbsp; Hifz Entrance Assessments every Saturday at 09:00 AM &nbsp;•&nbsp; Annual Islamic &amp; AI Research Symposium — Submit abstracts via Student Portal
+      </div>
+    </div>
+    <button type="button" class="notice-toggle" id="tickerBtn">Pause</button>
+  </div>
+
+  <!-- Utility Bar (Student Portal / Faculty Portal / Sign In / Language / Theme) -->
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <span>Main Campus Road, Academic Block A &nbsp;|&nbsp; admissions@ghaniuniversity.edu</span>
+      <div class="utility-links">
+        <button type="button" data-open-portal="student">Student Portal</button>
+        <button type="button" data-open-portal="faculty">Faculty Portal</button>
+        <button type="button" id="openAuthTop">Sign In</button>
+        <button type="button" id="langBtn">EN / اردو / عربي</button>
+        <button type="button" id="themeBtn">Dark Mode</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand">
+        <div class="brand-crest">G</div>
+        <div class="brand-text">
+          <strong>Ghani University</strong>
+          <span>Islamic &amp; Modern Sciences</span>
+        </div>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About Us</a>
+        <a href="#academics">Academics</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#departments">Departments</a>
+        <a href="#library">Digital Library</a>
+        <a href="#admissions">Admissions</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="#admissions" class="btn btn-gold btn-sm">Apply for Admission</a>
+        <button type="button" class="btn btn-outline btn-sm menu-toggle" id="menuToggle">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Cinematic Hero Section -->
+    <section class="hero">
+      <div class="hero-pattern"></div>
+      <div class="hero-inner">
+        <div>
+          <span class="hero-badge">✦ Dual-Heritage Academic Excellence</span>
+          <span class="arabic-ayah" dir="rtl" lang="ar">وَقُل رَّبِّ زِدْنِي عِلْمًا</span>
+          <h1 data-i18n="heroTitle">Where <span>Islamic Wisdom</span> Meets Modern Innovation</h1>
+          <p class="hero-lead" data-i18n="heroDesc">
+            Empowering the next generation through Dars-e-Nizami, Hifz-ul-Quran, computer science, artificial intelligence, embedded systems, scientific research, and moral excellence.
+          </p>
+          <div class="hero-actions">
+            <a href="#academics" class="btn btn-gold">Explore Islamic Education</a>
+            <a href="#modern-pathway" class="btn btn-glass">Explore University Programs</a>
+            <a href="#admissions" class="btn btn-emerald" style="border:1px solid var(--gold);">Apply for Admission</a>
+          </div>
+        </div>
+        <aside class="hero-panel">
+          <h3><span>Institutional Highlights</span><span style="font-size:0.75rem;">2026</span></h3>
+          <div class="kpi-grid">
+            <div class="kpi"><strong>2</strong><small>Integrated Pathways</small></div>
+            <div class="kpi"><strong>8 Yrs</strong><small>Dars-e-Nizami / Alimiyyah</small></div>
+            <div class="kpi"><strong>130–136</strong><small>BS Credit Hours</small></div>
+            <div class="kpi"><strong>3 Lang</strong><small>English, Urdu &amp; Arabic</small></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About / Vision & Mission -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">About Ghani University</span>
+          <h2>Vision &amp; Mission</h2>
+          <p>Integrating authentic Islamic scholarship with modern university-level science, computing, and ethical leadership.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="step-num">01</div>
+            <h3>Our Vision</h3>
+            <p style="color:var(--muted);font-size:0.93rem;">To nurture principled scholars, engineers, and researchers grounded in Quranic wisdom and modern technological competence.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">02</div>
+            <h3>Our Mission</h3>
+            <p style="color:var(--muted);font-size:0.93rem;">Deliver structured Dars-e-Nizami, Hifz-ul-Quran, and BS degree programs inside a disciplined, research-oriented campus environment.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">03</div>
+            <h3>Character Formation</h3>
+            <p style="color:var(--muted);font-size:0.93rem;">Pair academic excellence with weekly Tarbiyah sessions, Tablighi outreach, community welfare, and moral accountability.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two Educational Pathways -->
+    <section class="section alt" id="academics">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Academic Structure</span>
+          <h2>Two Educational Pathways</h2>
+          <p>Choose a classical Islamic scholarship track or a contemporary semester-based BS university degree.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card pathway">
+            <span class="pathway-meta">Pathway A · Islamic Education System</span>
+            <h3>Classical Islamic Scholarship</h3>
+            <p style="color:var(--muted);font-size:0.94rem;">Structured progression from Darja Ula to Darja Samina with Quranic memorization, Tajweed, Hadith, Fiqh, and Arabic research.</p>
+            <div class="tags">
+              <span class="tag">Dars-e-Nizami (8-Year Alimiyyah)</span>
+              <span class="tag">Hifz-ul-Quran (Sabaq, Sabqi, Manzil)</span>
+              <span class="tag">Tajweed &amp; Qira'at</span>
+              <span class="tag">Quran &amp; Hadith Studies</span>
+              <span class="tag">Islamic Jurisprudence (Fiqh)</span>
+              <span class="tag">Arabic &amp; Islamic Research</span>
+            </div>
+            <a href="#admissions" class="btn btn-emerald">Apply for Islamic Pathway</a>
+          </article>
+          <article class="card pathway modern" id="modern-pathway">
+            <span class="pathway-meta">Pathway B · Modern University Education</span>
+            <h3>BS Degree &amp; Research Programs</h3>
+            <p style="color:var(--muted);font-size:0.94rem;">Semester-based undergraduate degrees (130–136 Credits) centered on computing labs, AI research, embedded systems, and innovation.</p>
+            <div class="tags">
+              <span class="tag">BS Computer Science</span>
+              <span class="tag">BS Software Engineering</span>
+              <span class="tag">BS Artificial Intelligence</span>
+              <span class="tag">Embedded Systems &amp; IT</span>
+              <span class="tag">Scientific Research</span>
+              <span class="tag">Entrepreneurship &amp; Skills</span>
+            </div>
+            <a href="#admissions" class="btn btn-gold">Apply for BS Pathway</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership / Message from the Website Owner & Founder -->
+    <section class="section" id="leadership">
+      <div class="container">
+        <div class="leadership-card">
+          <div class="patron-avatar">
+            <div>
+              <div class="crest">GU</div>
+              <small>Founder &amp; Chancellor<br />Website Owner &amp; Patron</small>
+            </div>
+          </div>
+          <div>
+            <span class="eyebrow" style="color:var(--gold-light);">Leadership &amp; Patronage</span>
+            <h2 style="font-size:clamp(1.5rem,2.6vw,2.1rem);margin-bottom:6px;">Message from the Website Owner &amp; Founder</h2>
+            <p style="font-size:0.84rem;color:var(--gold-light);">Founder &amp; Chancellor · Website Owner &amp; Patron · Ghani University</p>
+            <blockquote>
+              “True progress arises when sacred Islamic knowledge and modern scientific innovation walk together. Ghani University is dedicated to preparing graduates who excel in both faith and technology, serving humanity with integrity, humility, and purpose.”
+            </blockquote>
+            <a href="#about" class="btn btn-glass btn-sm">Explore Our Vision</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Departments & Campus Facilities -->
+    <section class="section alt" id="departments">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Departments &amp; Facilities</span>
+          <h2>Hifz, Tarbiyah &amp; Modern Labs</h2>
+          <p>Search departments, degree tracks, and campus learning facilities.</p>
+        </div>
+        <div style="display:flex;gap:10px;max-width:640px;margin:0 auto 28px;flex-wrap:wrap;">
+          <input type="search" id="deptSearch" class="input" style="flex:1;min-width:220px;" placeholder="Search department or facility (e.g., Hifz, AI, Library)..." />
+          <select id="deptFilter" style="width:170px;">
+            <option value="all">All Categories</option>
+            <option value="islamic">Islamic</option>
+            <option value="modern">Modern BS</option>
+            <option value="facility">Campus Labs</option>
+          </select>
+        </div>
+        <div class="grid-3" id="deptGrid"></div>
+      </div>
+    </section>
+
+    <!-- Digital Library -->
+    <section class="section" id="library">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Knowledge Hub</span>
+          <h2>Digital Islamic &amp; Academic Library</h2>
+          <p>Curated collections spanning Quranic studies, classical Dars-e-Nizami syllabi, AI, and embedded systems engineering.</p>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>Collection Title</th><th>Category</th><th>Pathway</th><th>Access</th></tr></thead>
+            <tbody>
+              <tr><td>Tafsir &amp; Quranic Sciences Archive</td><td>Quranic Studies</td><td>Islamic</td><td>Portal Login</td></tr>
+              <tr><td>Dars-e-Nizami Syllabus (Darja Ula – Samina)</td><td>Textbooks</td><td>Islamic</td><td>Public Preview</td></tr>
+              <tr><td>Hadith Compilations &amp; Fiqh Index</td><td>Hadith &amp; Fiqh</td><td>Islamic</td><td>Portal Login</td></tr>
+              <tr><td>AI, Machine Learning &amp; Software Lab Manuals</td><td>Computing</td><td>Modern BS</td><td>Portal Login</td></tr>
+              <tr><td>Embedded Systems &amp; Digital Logic Notes</td><td>Engineering</td><td>Modern BS</td><td>Public Preview</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Online Admission Portal (3-step guide + live form) -->
+    <section class="section alt" id="admissions">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Online Admission Portal</span>
+          <h2>How to Apply — 3 Simple Steps</h2>
+          <p>Sign in with your account, choose your pathway, and submit your application to receive a tracking ID.</p>
+        </div>
+        <div class="grid-3" style="margin-bottom:28px;">
+          <div class="card"><div class="step-num">1</div><h3>Sign In</h3><p style="color:var(--muted);font-size:0.9rem;">Sign in via Email or configured Google Sign-In to open your applicant profile.</p></div>
+          <div class="card"><div class="step-num">2</div><h3>Pathway &amp; Documents</h3><p style="color:var(--muted);font-size:0.9rem;">Select Islamic or Modern BS pathway, pick your program, and enter qualifications.</p></div>
+          <div class="card"><div class="step-num">3</div><h3>Interview &amp; Challan</h3><p style="color:var(--muted);font-size:0.9rem;">Track your interview schedule, merit status, and fee challan via Tracking ID.</p></div>
+        </div>
+        <div class="card" style="max-width:820px;margin:0 auto;">
+          <form id="admissionForm">
+            <div class="form-grid">
+              <div class="form-group"><label for="admName">Full Name</label><input id="admName" class="input" required placeholder="Enter full name" /></div>
+              <div class="form-group"><label for="admEmail">Email Address</label><input id="admEmail" type="email" class="input" required placeholder="student@example.com" /></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="admPathway">Educational Pathway</label>
+                <select id="admPathway">
+                  <option value="Islamic Education">Islamic Education (Dars-e-Nizami / Hifz)</option>
+                  <option value="Modern University">Modern University (BS Programs)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="admProgram">Program</label>
+                <select id="admProgram">
+                  <option>Dars-e-Nizami (8-Year Alimiyyah)</option>
+                  <option>Hifz-ul-Quran</option>
+                  <option>Tajweed &amp; Qira'at</option>
+                  <option>BS Computer Science</option>
+                  <option>BS Software Engineering</option>
+                  <option>BS Artificial Intelligence</option>
+                  <option>Embedded Systems &amp; IT</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group"><label for="admQual">Previous Qualification</label><input id="admQual" class="input" required placeholder="Matric / FSc / Hifz Certificate" /></div>
+            <button type="submit" class="btn btn-emerald" style="width:100%;">Submit Admission Application</button>
+            <div id="admResult"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="section" id="faq">
+      <div class="container" style="max-width:860px;">
+        <div class="section-header">
+          <span class="eyebrow">FAQs</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q"><span>Can students pursue both Islamic and Modern Education?</span><span>+</span></button>
+          <div class="faq-a">Yes, Ghani University’s dual-heritage model supports both classical Islamic education and modern BS degree pathways.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q"><span>How does Google Sign-In work on this GitHub Pages link?</span><span>+</span></button>
+          <div class="faq-a">To enable live Google Sign-In popups on your domain, add your Firebase web config in the script section and authorize your GitHub Pages domain in Firebase Console → Authentication → Settings → Authorized domains. Meanwhile, Email/Password login works immediately for demos.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q"><span>How do parents monitor Hifz-ul-Quran progress?</span><span>+</span></button>
+          <div class="faq-a">Daily Sabaq, Sabqi, and Manzil records are tracked inside the Student Portal along with monthly parent progress summaries.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section alt" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Contact Us</span>
+          <h2>Campus &amp; Counseling Office</h2>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Campus Details</h3>
+            <p style="color:var(--muted);margin:10px 0;"><strong>Address:</strong> Main Campus Road, Academic Block A</p>
+            <p style="color:var(--muted);margin:10px 0;"><strong>Email:</strong> admissions@ghaniuniversity.edu</p>
+            <p style="color:var(--muted);margin:10px 0;"><strong>Office Hours:</strong> Mon–Sat · 08:00 AM – 04:00 PM</p>
+            <p style="color:var(--muted);margin:10px 0;"><strong>Submitted By:</strong> Abdul Basit</p>
+          </div>
+          <div class="card">
+            <form id="contactForm">
+              <div class="form-group"><label for="cName">Your Name</label><input id="cName" class="input" required /></div>
+              <div class="form-group"><label for="cEmail">Email</label><input id="cEmail" type="email" class="input" required /></div>
+              <div class="form-group"><label for="cMsg">Message</label><textarea id="cMsg" rows="3" class="input" required></textarea></div>
+              <button type="submit" class="btn btn-emerald">Send Counseling Inquiry</button>
+              <div id="contactResult"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Ghani University</h4>
+        <p style="font-size:0.86rem;color:rgba(255,255,255,0.7);max-width:340px;">Where Islamic Wisdom Meets Modern Innovation. Dual-heritage academic excellence across Dars-e-Nizami, Hifz-ul-Quran, and modern computing.</p>
+      </div>
+      <div>
+        <h4>Academics</h4>
+        <a href="#academics">Dars-e-Nizami</a>
+        <a href="#academics">Hifz-ul-Quran</a>
+        <a href="#modern-pathway">BS CS / SE / AI</a>
+      </div>
+      <div>
+        <h4>Campus</h4>
+        <a href="#leadership">Leadership</a>
+        <a href="#departments">Labs &amp; Facilities</a>
+        <a href="#library">Digital Library</a>
+      </div>
+      <div>
+        <h4>Admissions</h4>
+        <a href="#admissions">Apply Online</a>
+        <a href="#faq">FAQs</a>
+        <a href="#contact">Contact Office</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Ghani University. All institutional rights reserved.</span>
+      <span>Submitted &amp; Maintained by <strong>Abdul Basit</strong></span>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <button type="button" class="modal-close" data-close="authModal">&times;</button>
+      <h2 style="color:var(--emerald);margin-bottom:4px;">Ghani University Management Portal</h2>
+      <p style="color:var(--muted);font-size:0.86rem;margin-bottom:14px;">Sign In to Your University Account</p>
+      <form id="authForm">
+        <div class="form-group"><label for="authEmail">Email Address</label><input id="authEmail" type="email" class="input" required placeholder="student@ghaniuniversity.edu" /></div>
+        <div class="form-group"><label for="authPass">Password</label><input id="authPass" type="password" class="input" required minlength="4" placeholder="Enter password" /></div>
+        <div class="form-group">
+          <label for="authRole">Account Type</label>
+          <select id="authRole"><option>Student</option><option>Faculty</option><option>Administrator</option></select>
+        </div>
+        <button type="submit" class="btn btn-emerald" style="width:100%;">Sign In with Email</button>
+      </form>
+      <div style="text-align:center;margin:12px 0;color:var(--muted);font-size:0.8rem;">— OR —</div>
+      <button type="button" class="btn btn-outline" style="width:100%;" id="googleSignInBtn">Sign In with Google</button>
+      <div id="authNotice"></div>
+    </div>
+  </div>
+
+  <!-- Portal Modal -->
+  <div class="modal-backdrop" id="portalModal">
+    <div class="modal wide">
+      <button type="button" class="modal-close" data-close="portalModal">&times;</button>
+      <h2 style="color:var(--emerald);margin-bottom:4px;">University Portals</h2>
+      <p id="portalMeta" style="color:var(--muted);font-size:0.86rem;margin-bottom:14px;"></p>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="student">Student Portal</button>
+        <button type="button" class="tab-btn" data-tab="faculty">Faculty Portal</button>
+        <button type="button" class="tab-btn" data-tab="admin">Admin Portal</button>
+      </div>
+      <div id="portalBody"></div>
+    </div>
+  </div>
+
+  <!-- Floating Ask Ghani AI -->
+  <button type="button" class="ai-fab" id="aiFab">Ask Ghani AI</button>
+  <div class="ai-box" id="aiBox">
+    <div class="ai-head">
+      <span>Ask Ghani AI</span>
+      <button type="button" id="aiClose" style="background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer;">&times;</button>
+    </div>
+    <div class="ai-msgs" id="aiMsgs">
+      <div class="msg bot">Assalam-o-Alaikum! Ask about admissions, Dars-e-Nizami, Hifz-ul-Quran, BS programs, or Google Sign-In setup.</div>
+    </div>
+    <form class="ai-form" id="aiForm">
+      <input type="text" id="aiInput" class="input" placeholder="Type your question..." style="padding:7px 10px;" />
+      <button type="submit" class="btn btn-emerald btn-sm">Send</button>
+    </form>
+  </div>
+
+  <script>
+    // Optional Firebase Config (paste your own Firebase Web App keys to enable live Google Sign-In)
+    window.FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    (function () {
+      const depts = [
+        { name: "Dars-e-Nizami", type: "islamic", desc: "8-Year Alimiyyah program from Darja Ula through Darja Samina." },
+        { name: "Hifz-ul-Quran & Tajweed", type: "islamic", desc: "Daily Sabaq, Sabqi, Manzil tracking with parent progress reports." },
+        { name: "Tablighi & Character Formation", type: "islamic", desc: "Weekly Tarbiyah sessions, Islamic ethics, and community welfare." },
+        { name: "BS Computer Science", type: "modern", desc: "Core computing, algorithms, databases, and full-stack development." },
+        { name: "BS Software Engineering", type: "modern", desc: "Software architecture, testing, DevOps, and agile project delivery." },
+        { name: "BS Artificial Intelligence", type: "modern", desc: "Machine learning, data science, NLP, and intelligent systems." },
+        { name: "Digital Islamic & Academic Library", type: "facility", desc: "Quranic, Hadith, Dars-e-Nizami, and modern computing collections." },
+        { name: "AI & Embedded Systems Labs", type: "facility", desc: "Dedicated research laboratories for hardware, IoT, and AI projects." },
+        { name: "Admission & Counseling Office", type: "facility", desc: "Student guidance, merit status, scholarships, and interviews." }
+      ];
+
+      // Notice ticker toggle
+      const tickerText = document.getElementById("tickerText");
+      document.getElementById("tickerBtn").addEventListener("click", e => {
+        const paused = tickerText.classList.toggle("paused");
+        e.target.textContent = paused ? "Resume" : "Pause";
+      });
+
+      // Mobile menu
+      document.getElementById("menuToggle").addEventListener("click", () => {
+        document.getElementById("navLinks").classList.toggle("open");
+      });
+
+      // Theme toggle
+      const themeBtn = document.getElementById("themeBtn");
+      themeBtn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        themeBtn.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+      });
+
+      // Language switcher (EN / اردو / عربي)
+      const langs = [
+        { code: "en", dir: "ltr", title: "Where Islamic Wisdom Meets Modern Innovation", desc: "Empowering the next generation through Dars-e-Nizami, Hifz-ul-Quran, computer science, artificial intelligence, embedded systems, scientific research, and moral excellence." },
+        { code: "ur", dir: "rtl", title: "جہاں اسلامی حکمت اور جدید جدت ملتی ہے", desc: "درسِ نظامی، حفظ القرآن، کمپیوٹر سائنس، مصنوعی ذہانت اور ایمبیڈڈ سسٹمز کے ذریعے نئی نسل کی تعلیم و تربیت۔" },
+        { code: "ar", dir: "rtl", title: "حيث تلتقي الحكمة الإسلامية بالابتكار الحديث", desc: "تمكين الجيل القادم من خلال درس نظامي وحفظ القرآن وعلوم الحاسوب والذكاء الاصطناعي والتميز الأخلاقي." }
+      ];
+      let li = 0;
+      document.getElementById("langBtn").addEventListener("click", () => {
+        li = (li + 1) % langs.length;
+        const l = langs[li];
+        document.documentElement.lang = l.code;
+        document.documentElement.dir = l.dir;
+        document.querySelector('[data-i18n="heroTitle"]').textContent = l.title;
+        document.querySelector('[data-i18n="heroDesc"]').textContent = l.desc;
+      });
+
+      // Departments render + search
+      const deptGrid = document.getElementById("deptGrid");
+      const deptSearch = document.getElementById("deptSearch");
+      const deptFilter = document.getElementById("deptFilter");
+      function renderDepts() {
+        const q = deptSearch.value.trim().toLowerCase();
+        const f = deptFilter.value;
+        const rows = depts.filter(d => (f === "all" || d.type === f) && (!q || d.name.toLowerCase().includes(q) || d.desc.toLowerCase().includes(q)));
+        deptGrid.innerHTML = rows.length ? rows.map(d => `
+          <div class="card">
+            <span class="eyebrow">${d.type === "islamic" ? "Islamic" : d.type === "modern" ? "Modern BS" : "Facility"}</span>
+            <h3 style="margin-bottom:6px;font-size:1.15rem;">${d.name}</h3>
+            <p style="color:var(--muted);font-size:0.9rem;">${d.desc}</p>
+          </div>
+        `).join("") : `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">No matching items found.</div>`;
+      }
+      deptSearch.addEventListener("input", renderDepts);
+      deptFilter.addEventListener("change", renderDepts);
+      renderDepts();
+
+      // FAQ toggle
+      document.querySelectorAll(".faq-q").forEach(q => {
+        q.addEventListener("click", () => q.parentElement.classList.toggle("open"));
+      });
+
+      // LocalStorage helpers
+      const getArr = k => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch { return []; } };
+      const setArr = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+      // Admissions form
+      document.getElementById("admissionForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const id = "GU-2026-" + Math.floor(1000 + Math.random() * 9000);
+        const list = getArr("gu_apps");
+        list.unshift({
+          id,
+          name: document.getElementById("admName").value.trim(),
+          email: document.getElementById("admEmail").value.trim(),
+          pathway: document.getElementById("admPathway").value,
+          program: document.getElementById("admProgram").value,
+          qual: document.getElementById("admQual").value.trim(),
+          status: "Submitted"
+        });
+        setArr("gu_apps", list);
+        document.getElementById("admResult").innerHTML = `<div class="alert alert-success">Application submitted! Tracking ID: <strong>${id}</strong>. Check <strong>Admin Portal</strong> to view it.</div>`;
+        e.target.reset();
+      });
+
+      // Contact form
+      document.getElementById("contactForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const list = getArr("gu_inqs");
+        list.unshift({
+          name: document.getElementById("cName").value.trim(),
+          email: document.getElementById("cEmail").value.trim(),
+          msg: document.getElementById("cMsg").value.trim()
+        });
+        setArr("gu_inqs", list);
+        document.getElementById("contactResult").innerHTML = `<div class="alert alert-success">Inquiry received! Saved inside Admin Portal.</div>`;
+        e.target.reset();
+      });
+
+      // Modals
+      const openM = id => document.getElementById(id).classList.add("open");
+      const closeM = id => document.getElementById(id).classList.remove("open");
+      document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => closeM(b.dataset.close)));
+      document.getElementById("openAuthTop").addEventListener("click", () => openM("authModal"));
+
+      // Auth
+      function syncUserBtn() {
+        const u = JSON.parse(localStorage.getItem("gu_user") || "null");
+        document.getElementById("openAuthTop").textContent = u ? `${u.name} (${u.role})` : "Sign In";
+      }
+      syncUserBtn();
+      document.getElementById("authForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const email = document.getElementById("authEmail").value.trim();
+        const role = document.getElementById("authRole").value;
+        const name = email.split("@")[0];
+        localStorage.setItem("gu_user", JSON.stringify({ name, email, role }));
+        syncUserBtn();
+        document.getElementById("authNotice").innerHTML = `<div class="alert alert-success">Signed in as <strong>${name}</strong> (${role}).</div>`;
+        setTimeout(() => closeM("authModal"), 700);
+      });
+
+      document.getElementById("googleSignInBtn").addEventListener("click", async () => {
+        const notice = document.getElementById("authNotice");
+        const cfg = window.FIREBASE_CONFIG;
+        if (!cfg || !cfg.apiKey || !cfg.authDomain || !cfg.projectId) {
+          notice.innerHTML = `<div class="alert alert-warn"><strong>Google Sign-In setup pending:</strong> Paste your own Firebase config inside <code>window.FIREBASE_CONFIG</code> and add <strong>${location.hostname || "your-github-pages-domain"}</strong> under Firebase Console → Authentication → Settings → Authorized domains. Use Email Sign-In above for instant access.</div>`;
+          return;
+        }
+        try {
+          const load = src => new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+          if (!window.firebase) {
+            await load("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
+            await load("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js");
+          }
+          if (!window.firebase.apps.length) window.firebase.initializeApp(cfg);
+          const result = await window.firebase.auth().signInWithPopup(new window.firebase.auth.GoogleAuthProvider());
+          localStorage.setItem("gu_user", JSON.stringify({ name: result.user.displayName || "Student", email: result.user.email, role: "Student" }));
+          syncUserBtn();
+          notice.innerHTML = `<div class="alert alert-success">Welcome, <strong>${result.user.displayName || result.user.email}</strong>!</div>`;
+          setTimeout(() => closeM("authModal"), 700);
+        } catch (err) {
+          notice.innerHTML = `<div class="alert alert-warn">${err.message}</div>`;
+        }
+      });
+
+      // Portals
+      const portalBody = document.getElementById("portalBody");
+      const portalMeta = document.getElementById("portalMeta");
+      function renderPortal(tab) {
+        const u = JSON.parse(localStorage.getItem("gu_user") || "null");
+        portalMeta.innerHTML = u ? `Signed in as <strong>${u.name}</strong> (${u.role}) · <button type="button" class="btn btn-outline btn-sm" id="signOutBtn">Sign Out</button>` : `Demo preview mode. Sign in from the top bar to personalize.`;
+        const so = document.getElementById("signOutBtn");
+        if (so) so.addEventListener("click", () => { localStorage.removeItem("gu_user"); syncUserBtn(); renderPortal(tab); });
+        document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+
+        if (tab === "student") {
+          portalBody.innerHTML = `<div class="grid-2"><div class="card"><h4>Hifz-ul-Quran Tracker</h4><p style="color:var(--muted);font-size:0.9rem;">Sabaq: 1 Page · Sabqi: 5 Pages · Manzil: 1 Juz</p></div><div class="card"><h4>Attendance Overview</h4><p style="color:var(--muted);font-size:0.9rem;">Overall Semester Attendance: 95%</p></div></div>`;
+        } else if (tab === "faculty") {
+          portalBody.innerHTML = `<div class="card"><h4>Faculty Dashboard</h4><p style="color:var(--muted);font-size:0.9rem;">Assigned classes, daily attendance marking, assignment review, and marks entry modules.</p></div>`;
+        } else {
+          const apps = getArr("gu_apps");
+          const inqs = getArr("gu_inqs");
+          portalBody.innerHTML = `<h4>Admission Applications (${apps.length})</h4><div class="table-wrap" style="margin:8px 0 18px;"><table><thead><tr><th>Tracking ID</th><th>Name</th><th>Program</th><th>Status</th></tr></thead><tbody>${apps.length ? apps.map(a => `<tr><td>${a.id}</td><td>${a.name}</td><td>${a.program}</td><td>${a.status}</td></tr>`).join("") : `<tr><td colspan="4" style="color:var(--muted);">No applications yet.</td></tr>`}</tbody></table></div><h4>Contact Inquiries (${inqs.length})</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Message</th></tr></thead><tbody>${inqs.length ? inqs.map(i => `<tr><td>${i.name}</td><td>${i.email}</td><td>${i.msg}</td></tr>`).join("") : `<tr><td colspan="3" style="color:var(--muted);">No inquiries yet.</td></tr>`}</tbody></table></div>`;
+        }
+      }
+      document.querySelectorAll("[data-open-portal]").forEach(b => b.addEventListener("click", () => { renderPortal(b.dataset.openPortal); openM("portalModal"); }));
+      document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => renderPortal(b.dataset.tab)));
+
+      // Ask Ghani AI
+      const aiBox = document.getElementById("aiBox");
+      const aiMsgs = document.getElementById("aiMsgs");
+      document.getElementById("aiFab").addEventListener("click", () => aiBox.classList.toggle("open"));
+      document.getElementById("aiClose").addEventListener("click", () => aiBox.classList.remove("open"));
+      document.getElementById("aiForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const inp = document.getElementById("aiInput");
+        const q = inp.value.trim();
+        if (!q) return;
+        aiMsgs.innerHTML += `<div class="msg user">${q}</div>`;
+        const ql = q.toLowerCase();
+        let ans = "For details, contact admissions@ghaniuniversity.edu or submit the online admission form.";
+        if (ql.includes("google") || ql.includes("sign") || ql.includes("login")) ans = "To enable live Google Sign-In, add your Firebase keys in window.FIREBASE_CONFIG and authorize your GitHub Pages domain in Firebase Console.";
+        else if (ql.includes("hifz") || ql.includes("dars")) ans = "Pathway A offers Dars-e-Nizami (8-Year Alimiyyah), Hifz-ul-Quran (Sabaq, Sabqi, Manzil), Tajweed & Qira'at, Hadith, and Fiqh.";
+        else if (ql.includes("bs") || ql.includes("ai") || ql.includes("cs")) ans = "Pathway B offers BS Computer Science, Software Engineering, Artificial Intelligence, and Embedded Systems & IT (130–136 Credits).";
+        aiMsgs.innerHTML += `<div class="msg bot">${ans}</div>`;
+        aiMsgs.scrollTop = aiMsgs.scrollHeight;
+        inp.value = "";
+      });
+    })();
+  </script>
+</body>
+</html>
